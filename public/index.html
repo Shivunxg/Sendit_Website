@@ -1540,55 +1540,62 @@ h4,.h4{font-size:1rem;font-weight:600;color:var(--ink)}
 /* ── Seller App Banner ───────────────────────────────────────── */
 #seller-app-banner{
   position:fixed;bottom:0;left:0;right:0;z-index:280;
-  background:#0C1C3E;
-  border-top:1px solid rgba(107,159,255,0.2);
-  box-shadow:0 -4px 24px rgba(0,0,0,0.35);
+  background:linear-gradient(135deg,#07111f 0%,#0d1e35 100%);
+  border-top:1px solid rgba(46,204,106,0.2);
+  box-shadow:0 -6px 36px rgba(0,0,0,0.6),0 -1px 0 rgba(46,204,106,0.08);
   transform:translateY(100%);
-  transition:transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  transition:transform 0.45s cubic-bezier(0.175,0.885,0.32,1.275);
   display:flex;align-items:center;justify-content:space-between;
-  padding:14px 24px;gap:16px;
+  padding:12px 24px;gap:16px;
 }
 #seller-app-banner.show{transform:translateY(0)}
-.sab-left{display:flex;align-items:center;gap:14px;min-width:0}
+.sab-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
 .sab-icon{
-  width:48px;height:48px;border-radius:12px;flex-shrink:0;
-  background:linear-gradient(135deg,#1B4FD8 0%,#2563EB 100%);
+  width:46px;height:46px;border-radius:13px;flex-shrink:0;
+  background:linear-gradient(145deg,#166b2b 0%,#22a846 100%);
   display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 18px rgba(34,168,70,0.35);
 }
 .sab-text{min-width:0}
-.sab-title{font-size:0.9rem;font-weight:700;color:#F2F5FB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sab-sub{font-size:0.75rem;color:#9DB0D6;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sab-label{
+  font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:#2ecc6a;margin-bottom:3px;
+}
+.sab-title{font-size:0.9rem;font-weight:700;color:#edf2ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.sab-sub{font-size:0.72rem;color:#7a96b8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sab-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.sab-btn{
-  display:inline-flex;align-items:center;gap:7px;
-  background:#1B4FD8;color:#fff;
-  font-size:0.82rem;font-weight:600;
-  padding:9px 18px;border-radius:8px;
+.sab-dl-btn{
+  display:inline-flex;align-items:center;gap:9px;
+  background:linear-gradient(135deg,#1a7a34 0%,#27b04a 100%);
+  color:#fff;font-weight:700;
+  padding:10px 20px;border-radius:10px;
   text-decoration:none;white-space:nowrap;
-  border:none;cursor:pointer;
-  transition:background 0.2s;
+  border:1px solid rgba(255,255,255,0.1);cursor:pointer;
+  box-shadow:0 3px 14px rgba(39,176,74,0.45);
+  transition:all 0.2s;line-height:1.1;
 }
-.sab-btn:hover{background:#1741b8}
-.sab-btn-apk{
-  display:inline-flex;align-items:center;gap:7px;
-  background:#2d7a3a;color:#fff;
-  padding:9px 16px;border-radius:8px;font-size:0.82rem;font-weight:600;
-  text-decoration:none;white-space:nowrap;border:none;cursor:pointer;
-  transition:background 0.2s;
-}
-.sab-btn-apk:hover{background:#236030}
+.sab-dl-btn:hover{background:linear-gradient(135deg,#22a040 0%,#32d05a 100%);transform:translateY(-1px);box-shadow:0 5px 20px rgba(39,176,74,0.6)}
+.sab-dl-btn-main{font-size:0.84rem;display:block}
+.sab-dl-btn-sub{font-size:0.62rem;color:rgba(255,255,255,0.65);font-weight:400;display:block;margin-top:1px}
 .sab-close{
   background:none;border:none;cursor:pointer;
-  color:#9DB0D6;padding:4px;border-radius:4px;
-  display:flex;align-items:center;
-  transition:color 0.2s;
+  color:#4e6882;padding:7px;border-radius:6px;
+  display:flex;align-items:center;flex-shrink:0;
+  transition:color 0.2s,background 0.2s;
 }
-.sab-close:hover{color:#F2F5FB}
-@media(max-width:600px){
-  #seller-app-banner{padding:12px 14px;gap:10px}
-  .sab-sub{display:none}
-  .sab-btn{padding:9px 14px;font-size:0.8rem}
+.sab-close:hover{color:#c8d8f0;background:rgba(255,255,255,0.07)}
+@media(max-width:620px){
+  #seller-app-banner{padding:10px 14px;gap:10px}
+  .sab-sub,.sab-label{display:none}
   .sab-icon{width:40px;height:40px;border-radius:10px}
+  .sab-dl-btn{padding:9px 14px}
+  .sab-dl-btn-sub{display:none}
+  .sab-dl-btn-main{font-size:0.8rem}
+  .sab-title{font-size:0.85rem}
+}
+@media(max-width:360px){
+  .sab-text{display:none}
+  .sab-dl-btn{padding:9px 12px}
 }
 
 /* ── Login page ──────────────────────────────────────────────── */
@@ -7867,27 +7874,27 @@ window.SendIt.clearFavicon = function() {
 
 <!-- ── Cookie Consent Badge ─────────────────────────────────────────────── -->
 <!-- ── Seller App Banner ─────────────────────────────────────── -->
-<div id="seller-app-banner" role="complementary" aria-label="Seller app download">
+<div id="seller-app-banner" role="complementary" aria-label="Download SwiftShip Android app">
   <div class="sab-left">
     <div class="sab-icon">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zm-2.5-10C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zM15.53 2.16l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C7.08 3.1 6 4.74 6 6.5v.5h12v-.5c0-1.76-1.08-3.4-2.47-4.34zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg>
     </div>
     <div class="sab-text">
+      <div class="sab-label">Android App · Free</div>
       <div class="sab-title">SwiftShip Seller App</div>
-      <div class="sab-sub">Track orders · Manage shipments · COD settlements</div>
+      <div class="sab-sub">Orders · Shipments · COD · Settlements</div>
     </div>
   </div>
   <div class="sab-right">
-    <a class="sab-btn-apk" href="https://expo.dev/accounts/senditlogisticspvtltd/projects/swiftship-mobile-app/builds/9d1e8d26-8610-4c40-a569-c454e401678c" target="_blank" rel="noopener" aria-label="Download Android APK">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zm-2.5-10C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zM15.53 2.16l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C7.08 3.1 6 4.74 6 6.5v.5h12v-.5c0-1.76-1.08-3.4-2.47-4.34zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg>
-      Android APK
+    <a class="sab-dl-btn" href="https://expo.dev/accounts/senditlogisticspvtltd/projects/swiftship-mobile-app/builds/9d1e8d26-8610-4c40-a569-c454e401678c" target="_blank" rel="noopener" aria-label="Download SwiftShip Android APK">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
+      <span>
+        <span class="sab-dl-btn-main">Download APK</span>
+        <span class="sab-dl-btn-sub">Android · Direct install</span>
+      </span>
     </a>
-    <a class="sab-btn" href="https://app.swiftship.sendit.co.in" target="_blank" rel="noopener" aria-label="Open Seller Dashboard">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
-      Open App
-    </a>
-    <button class="sab-close" id="sab-close-btn" aria-label="Dismiss">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <button class="sab-close" id="sab-close-btn" aria-label="Dismiss banner">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
   </div>
 </div>
