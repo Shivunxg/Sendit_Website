@@ -7900,15 +7900,11 @@ window.SendIt.clearFavicon = function() {
 </div>
 <script>
 (function(){
-  var BANNER_KEY='sab_dismissed';
   var banner=document.getElementById('seller-app-banner');
   var closeBtn=document.getElementById('sab-close-btn');
-  function dismiss(){
+  if(closeBtn) closeBtn.addEventListener('click',function(){
     banner.classList.remove('show');
-    try{sessionStorage.setItem(BANNER_KEY,'1')}catch(e){}
-  }
-  if(closeBtn) closeBtn.addEventListener('click',dismiss);
-  try{if(sessionStorage.getItem(BANNER_KEY))return;}catch(e){}
+  });
   setTimeout(function(){banner.classList.add('show')},2500);
 })();
 </script>
