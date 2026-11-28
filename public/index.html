@@ -1537,6 +1537,52 @@ h4,.h4{font-size:1rem;font-weight:600;color:var(--ink)}
 }
 
 
+/* ── Seller App Banner ───────────────────────────────────────── */
+#seller-app-banner{
+  position:fixed;bottom:0;left:0;right:0;z-index:280;
+  background:#0C1C3E;
+  border-top:1px solid rgba(107,159,255,0.2);
+  box-shadow:0 -4px 24px rgba(0,0,0,0.35);
+  transform:translateY(100%);
+  transition:transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;gap:16px;
+}
+#seller-app-banner.show{transform:translateY(0)}
+.sab-left{display:flex;align-items:center;gap:14px;min-width:0}
+.sab-icon{
+  width:48px;height:48px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,#1B4FD8 0%,#2563EB 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.sab-text{min-width:0}
+.sab-title{font-size:0.9rem;font-weight:700;color:#F2F5FB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sab-sub{font-size:0.75rem;color:#9DB0D6;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sab-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sab-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  background:#1B4FD8;color:#fff;
+  font-size:0.82rem;font-weight:600;
+  padding:9px 18px;border-radius:8px;
+  text-decoration:none;white-space:nowrap;
+  border:none;cursor:pointer;
+  transition:background 0.2s;
+}
+.sab-btn:hover{background:#1741b8}
+.sab-close{
+  background:none;border:none;cursor:pointer;
+  color:#9DB0D6;padding:4px;border-radius:4px;
+  display:flex;align-items:center;
+  transition:color 0.2s;
+}
+.sab-close:hover{color:#F2F5FB}
+@media(max-width:600px){
+  #seller-app-banner{padding:12px 14px;gap:10px}
+  .sab-sub{display:none}
+  .sab-btn{padding:9px 14px;font-size:0.8rem}
+  .sab-icon{width:40px;height:40px;border-radius:10px}
+}
+
 /* ── Login page ──────────────────────────────────────────────── */
 .login-page{
   display:grid;
@@ -7812,6 +7858,42 @@ window.SendIt.clearFavicon = function() {
 </script>
 
 <!-- ── Cookie Consent Badge ─────────────────────────────────────────────── -->
+<!-- ── Seller App Banner ─────────────────────────────────────── -->
+<div id="seller-app-banner" role="complementary" aria-label="Seller app download">
+  <div class="sab-left">
+    <div class="sab-icon">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+    </div>
+    <div class="sab-text">
+      <div class="sab-title">SwiftShip Seller App</div>
+      <div class="sab-sub">Track orders · Manage shipments · COD settlements</div>
+    </div>
+  </div>
+  <div class="sab-right">
+    <a class="sab-btn" href="https://app.swiftship.sendit.co.in" target="_blank" rel="noopener" aria-label="Open Seller Dashboard">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
+      Open App
+    </a>
+    <button class="sab-close" id="sab-close-btn" aria-label="Dismiss">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+</div>
+<script>
+(function(){
+  var BANNER_KEY='sab_dismissed';
+  var banner=document.getElementById('seller-app-banner');
+  var closeBtn=document.getElementById('sab-close-btn');
+  function dismiss(){
+    banner.classList.remove('show');
+    try{sessionStorage.setItem(BANNER_KEY,'1')}catch(e){}
+  }
+  if(closeBtn) closeBtn.addEventListener('click',dismiss);
+  try{if(sessionStorage.getItem(BANNER_KEY))return;}catch(e){}
+  setTimeout(function(){banner.classList.add('show')},2500);
+})();
+</script>
+
 <div id="cookie-banner" class="cookie-badge" role="dialog" aria-label="Cookie consent">
   <div class="cookie-badge-top">
     <span class="cookie-badge-icon">🍪</span>
