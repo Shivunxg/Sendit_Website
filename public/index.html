@@ -5847,176 +5847,98 @@ button.wsg-row[aria-pressed="true"]{border-color:var(--wsg-purple);background:co
   <footer class="footer"><div class="container"><div class="footer-bottom"><div class="footer-copy">© 2026 SendIt Logistics Private Limited · <a href="javascript:void(0)" onclick="return showPage('home')" style="color:var(--steel)">← Back to Home</a></div><div class="footer-legal"><a href="javascript:void(0)" onclick="return showPage('pricing')">Pricing</a><a href="javascript:void(0)" onclick="return showPage('contact')">Contact</a></div></div></div></footer>
 </div>
 <div class="page" id="page-pricing">
-
-  <!-- PRICING HERO — dark navy -->
-  <section style="background:#0C1C3E;padding:100px 0 60px;position:relative;overflow:hidden">
-    <!-- subtle grid overlay -->
-    <div aria-hidden="true" style="position:absolute;inset:0;background-image:linear-gradient(rgba(107,159,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(107,159,255,0.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none"></div>
-    <div class="container" style="position:relative">
-      <div class="breadcrumb" style="margin-bottom:20px"><a href="javascript:void(0)" onclick="return showPage('home')" style="color:rgba(194,204,232,0.6)">Home</a> <span class="breadcrumb-sep" style="color:rgba(194,204,232,0.3)">›</span> <span style="color:#C2CCE8">Pricing</span></div>
-      <!-- SwiftShip free pill -->
-      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(27,79,216,0.18);border:1px solid rgba(27,79,216,0.4);color:#6B9FFF;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:6px 16px;border-radius:40px;margin-bottom:24px">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        SwiftShip courier integration — ₹0 on every plan
-      </div>
-      <h1 style="color:#fff;font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.15;max-width:680px;margin:0 0 16px">WareSync Warehouse Management<br><span style="color:#6B9FFF">Simple, Transparent Pricing</span></h1>
-      <p style="color:#C2CCE8;font-size:1.05rem;max-width:560px;line-height:1.65;margin:0 0 36px">Manage inventory, orders, and warehouse operations — with <strong style="color:#fff">SwiftShip courier integration included free</strong> on every plan.</p>
-      <!-- trust badges -->
-      <div style="display:flex;flex-wrap:wrap;gap:12px">
-        <span style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(194,204,232,0.15);color:#C2CCE8;font-size:0.82rem;font-weight:500;padding:8px 18px;border-radius:8px">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          Free 30-day trial
-        </span>
-        <span style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(194,204,232,0.15);color:#C2CCE8;font-size:0.82rem;font-weight:500;padding:8px 18px;border-radius:8px">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          No credit card required
-        </span>
-        <span style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(194,204,232,0.15);color:#C2CCE8;font-size:0.82rem;font-weight:500;padding:8px 18px;border-radius:8px">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          Cancel anytime
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDER BAND -->
-  <section style="background:#112059;border-top:1px solid rgba(107,159,255,0.12);border-bottom:1px solid rgba(107,159,255,0.12);padding:36px 0">
+  <section class="page-hero" style="padding-top:100px;padding-bottom:48px">
     <div class="container">
-      <p style="text-align:center;color:#C2CCE8;font-size:0.9rem;font-weight:600;margin:0 0 24px;text-transform:uppercase;letter-spacing:0.06em">Estimate your monthly cost — drag to your order volume</p>
-      <div class="pricing-slider-row" style="max-width:680px;margin:0 auto">
-        <div class="pricing-slider-bubble" id="sliderBubble" style="background:#1B4FD8;color:#fff">0</div>
-        <input type="range" id="orderSlider" class="pricing-slider" min="0" max="7" value="0">
-        <div class="pricing-slider-ticks" style="margin-top:14px">
-          <span style="color:#8898C8">0</span><span style="color:#8898C8">100</span><span style="color:#8898C8">500</span><span style="color:#8898C8">1k</span><span style="color:#8898C8">2k</span><span style="color:#8898C8">3k</span><span style="color:#8898C8">5k</span><span style="color:#8898C8">∞</span>
+      <div class="page-hero-inner">
+        <div class="breadcrumb"><a href="javascript:void(0)" onclick="return showPage('home')">Home</a> <span class="breadcrumb-sep">›</span> Pricing</div>
+        <div class="eyebrow eyebrow-light">Pricing</div>
+        <h1>WareSync Warehouse Management — Simple, Transparent Pricing</h1>
+        <p style="color:var(--steel);font-size:1.05rem;margin-top:12px;max-width:600px">Manage your inventory, orders, and warehouse operations — with <strong style="color:var(--ink)">SwiftShip courier integration included free</strong> on every plan.</p>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap">
+          <span style="display:inline-flex;align-items:center;gap:7px;background:#EEF2FF;color:#1B4FD8;font-size:0.82rem;font-weight:600;padding:7px 14px;border-radius:20px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            SwiftShip integration — ₹0 extra
+          </span>
+          <span style="display:inline-flex;align-items:center;gap:7px;background:#EEF2FF;color:#1B4FD8;font-size:0.82rem;font-weight:600;padding:7px 14px;border-radius:20px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Free 30-day trial, no credit card
+          </span>
+          <span style="display:inline-flex;align-items:center;gap:7px;background:#EEF2FF;color:#1B4FD8;font-size:0.82rem;font-weight:600;padding:7px 14px;border-radius:20px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Cancel anytime
+          </span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PRICING CARDS -->
-  <section style="background:#0C1C3E;padding:60px 0 80px">
+  <section style="padding:0 0 80px;background:var(--offwhite)">
     <div class="container">
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start" id="pricing-cards-grid">
+
+      <!-- SLIDER -->
+      <div class="pricing-slider-wrap">
+        <p class="pricing-slider-label">Set the slider to your estimated monthly orders to estimate your pricing</p>
+        <div class="pricing-slider-row">
+          <div class="pricing-slider-bubble" id="sliderBubble">0</div>
+          <input type="range" id="orderSlider" class="pricing-slider" min="0" max="7" value="0">
+          <div class="pricing-slider-ticks">
+            <span>0</span><span>100</span><span>500</span><span>1k</span><span>2k</span><span>3k</span><span>5k</span><span>∞</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARDS -->
+      <div class="pricing-base-grid">
 
         <!-- Freemium -->
-        <div style="background:#112059;border:1px solid rgba(107,159,255,0.18);border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;position:relative;transition:box-shadow 0.2s" onmouseenter="this.style.boxShadow='0 8px 40px rgba(27,79,216,0.18)'" onmouseleave="this.style.boxShadow='none'">
-          <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#8898C8;margin-bottom:10px">Free Plan</div>
-          <div style="font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:4px">Freemium</div>
-          <div style="font-size:0.82rem;color:#8898C8;margin-bottom:24px;line-height:1.5">New businesses &amp; ecommerce part-timers</div>
-          <div style="margin-bottom:8px">
-            <span style="font-size:3rem;font-weight:800;color:#fff;line-height:1">₹0</span>
-            <span style="font-size:0.9rem;color:#8898C8;margin-left:4px">/month</span>
+        <div class="pricing-base-card">
+          <div class="pbase-header">
+            <div class="pbase-tier">Freemium</div>
+            <div class="pbase-tagline">New Businesses &amp; Ecommerce Part-Timers</div>
+            <div class="pbase-price-wrap">
+              <div class="pbase-price">₹0<span class="pbase-per">/per month</span></div>
+              <div class="pbase-sublabel">max 100 orders/per month</div>
+            </div>
           </div>
-          <div style="font-size:0.78rem;color:#6B9FFF;background:rgba(27,79,216,0.12);padding:6px 12px;border-radius:6px;margin-bottom:28px;display:inline-block">max 100 orders/month</div>
-          <a href="javascript:void(0)" onclick="return showPage('demo')" style="display:block;text-align:center;padding:13px 20px;border-radius:8px;font-size:0.9rem;font-weight:600;border:1.5px solid rgba(107,159,255,0.5);color:#6B9FFF;background:transparent;cursor:pointer;text-decoration:none;transition:all 0.15s;margin-bottom:28px" onmouseenter="this.style.background='rgba(107,159,255,0.1)'" onmouseleave="this.style.background='transparent'">Start free trial</a>
-          <div style="border-top:1px solid rgba(107,159,255,0.1);padding-top:24px">
-            <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#8898C8;margin-bottom:14px">What's included</div>
-            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px">
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Up to 100 orders/month</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Up to 1,000 products</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>3 team profiles</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Orders, Stock &amp; Prices — 1-hour sync</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Data retention — 6 months</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>AI Functionalities</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Multichannel listing</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>ERP + WMS + PIM inventory management</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Purchase Orders</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Pick &amp; Pack Assistant</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Developer API</li>
-            </ul>
-          </div>
+          <a class="btn pbase-cta pbase-cta-outline" href="javascript:void(0)" onclick="return showPage('demo')">Start free trial</a>
+          <ul class="pricing-feat-list" style="margin-top:24px"><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Up to 100 orders/month</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Up to 1,000 products</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>3 team profiles</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Orders, Stock & Prices — 1 hour sync</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Data retention 6 months</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>AI Functionalities</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Multichannel listing</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Inventory & invoicing management (ERP + WMS + PIM)</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Purchase Orders</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Pick & Pack Assistant</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Developer API</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Base ecosystem benefits</span></li></ul>
         </div>
 
-        <!-- Business — featured, elevated -->
-        <div style="background:linear-gradient(145deg,#1B4FD8 0%,#112059 60%);border:2px solid #1B4FD8;border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;position:relative;box-shadow:0 0 0 1px rgba(107,159,255,0.3),0 20px 60px rgba(27,79,216,0.35);transform:translateY(-8px)">
-          <!-- RECOMMENDED badge -->
-          <div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#1B4FD8;border:2px solid rgba(107,159,255,0.5);color:#fff;font-size:0.68rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;padding:5px 20px;border-radius:40px;white-space:nowrap;box-shadow:0 4px 16px rgba(27,79,216,0.5)">★ RECOMMENDED</div>
-          <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(194,204,232,0.6);margin-bottom:10px">Most Popular</div>
-          <div style="font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:4px">Business</div>
-          <div style="font-size:0.82rem;color:rgba(194,204,232,0.75);margin-bottom:24px;line-height:1.5">SMEs &amp; ecommerce professionals</div>
-          <div style="margin-bottom:8px">
-            <span style="font-size:3rem;font-weight:800;color:#fff;line-height:1">₹<span id="bizPrice">1,000</span></span>
-            <span style="font-size:0.9rem;color:rgba(194,204,232,0.65);margin-left:4px">/month</span>
+        <!-- Business -->
+        <div class="pricing-base-card pbase-featured">
+          <div class="pbase-badge-inline">RECOMMENDED</div>
+          <div class="pbase-header">
+            <div class="pbase-tier">Business</div>
+            <div class="pbase-tagline">SMEs &amp; Ecommerce Professionals</div>
+            <div class="pbase-price-wrap">
+              <div class="pbase-price">₹<span id="bizPrice">1,000</span><span class="pbase-per">/per month</span></div>
+              <div class="pbase-sublabel" id="bizSublabel">₹1,000 of fixed fee + ₹4/order</div>
+            </div>
           </div>
-          <div id="bizSublabel" style="font-size:0.78rem;color:rgba(194,204,232,0.6);background:rgba(0,0,0,0.2);padding:6px 12px;border-radius:6px;margin-bottom:28px;display:inline-block">₹1,000 fixed fee + ₹4/order</div>
-          <a href="javascript:void(0)" onclick="return showPage('demo')" style="display:block;text-align:center;padding:14px 20px;border-radius:8px;font-size:0.9rem;font-weight:700;background:#fff;color:#0C1C3E;cursor:pointer;text-decoration:none;transition:all 0.15s;margin-bottom:28px;box-shadow:0 4px 16px rgba(0,0,0,0.2)" onmouseenter="this.style.background='#EEF2FF'" onmouseleave="this.style.background='#fff'">Start free trial →</a>
-          <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:24px">
-            <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(194,204,232,0.6);margin-bottom:14px">Everything in Freemium, plus</div>
-            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px">
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Unlimited orders</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Unlimited team profiles</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Real-time Orders, Stock &amp; Prices sync</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Data retention — 24 months</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Extended AI Functionalities</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Priority Support 24/7</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Access to Boosts</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Repricer for marketplace platforms</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>B2B data exchange (Base Connect)</li>
-            </ul>
-          </div>
+          <a class="btn pbase-cta pbase-cta-filled" href="javascript:void(0)" onclick="return showPage('demo')">Start free trial</a>
+          <ul class="pricing-feat-list" style="margin-top:24px"><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Unlimited orders</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Unlimited team profiles</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Real-time Orders, Stock & Prices sync</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Data retention 24 months</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Extended AI Functionalities</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Priority Support 24/7</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Access to Boosts</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Repricer for marketplace platforms</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>B2B data exchange (Base Connect module)</span></li></ul>
         </div>
 
         <!-- Enterprise -->
-        <div style="background:#112059;border:1px solid rgba(107,159,255,0.18);border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;position:relative;transition:box-shadow 0.2s" onmouseenter="this.style.boxShadow='0 8px 40px rgba(27,79,216,0.18)'" onmouseleave="this.style.boxShadow='none'">
-          <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#8898C8;margin-bottom:10px">Enterprise</div>
-          <div style="font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:4px">Enterprise</div>
-          <div style="font-size:0.82rem;color:#8898C8;margin-bottom:24px;line-height:1.5">High-volume sellers, retailers &amp; manufacturers</div>
-          <div style="margin-bottom:8px">
-            <span style="font-size:1.9rem;font-weight:800;color:#fff;line-height:1">Individual offer</span>
+        <div class="pricing-base-card">
+          <div class="pbase-header">
+            <div class="pbase-tier">Enterprise</div>
+            <div class="pbase-tagline">High Volume Sellers, Retailers &amp; Manufacturers</div>
+            <div class="pbase-price-wrap">
+              <div class="pbase-price" style="font-size:1.8rem;font-weight:700">Individual offer</div>
+              <div class="pbase-sublabel">over 10k orders or ₹1 Cr GMV per month</div>
+            </div>
           </div>
-          <div style="font-size:0.78rem;color:#6B9FFF;background:rgba(27,79,216,0.12);padding:6px 12px;border-radius:6px;margin-bottom:28px;display:inline-block">10k+ orders or ₹1Cr GMV/month</div>
-          <a href="javascript:void(0)" onclick="return showPage('demo')" style="display:block;text-align:center;padding:13px 20px;border-radius:8px;font-size:0.9rem;font-weight:600;border:1.5px solid rgba(107,159,255,0.5);color:#6B9FFF;background:transparent;cursor:pointer;text-decoration:none;transition:all 0.15s;margin-bottom:28px" onmouseenter="this.style.background='rgba(107,159,255,0.1)'" onmouseleave="this.style.background='transparent'">Talk to sales</a>
-          <div style="border-top:1px solid rgba(107,159,255,0.1);padding-top:24px">
-            <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#8898C8;margin-bottom:14px">Everything in Business, plus</div>
-            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px">
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Enterprise Uptime SLA</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Unlimited Max Data Storage</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Custom Data Retention</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Dedicated Technical Expert</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>24/7 Support Hotline (Multi-language)</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>API Support</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Unlimited AI Functionalities</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>All Boosts Included</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Custom integrations &amp; system adjustments</li>
-              <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:#C2CCE8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Extended Repricer for marketplace platforms</li>
-            </ul>
-          </div>
+          <a class="btn pbase-cta pbase-cta-outline" href="javascript:void(0)" onclick="return showPage('demo')">Learn more</a>
+          <ul class="pricing-feat-list" style="margin-top:24px"><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Enterprise Uptime SLA</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Unlimited Max Data Storage</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Custom Data Retention</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Dedicated Technical Expert</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>24/7 Support Hotline (Multi-language)</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>API Support</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Unlimited AI Functionalities</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>All Boosts Included</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Custom integrations & system adjustments</span></li><li class="pricing-feat-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pf-check"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Extended Repricer for marketplace platforms</span></li></ul>
         </div>
 
       </div>
-
-      <!-- fine print -->
-      <p style="text-align:center;font-size:0.76rem;color:#8898C8;margin-top:32px">The rates shown in the price list are net amounts · SwiftShip courier charges billed separately per shipment</p>
+      <p style="text-align:center;font-size:0.78rem;color:var(--steel);margin-top:24px">The rates shown in the price list are net amounts</p>
     </div>
   </section>
 
-  <!-- SwiftShip free callout band -->
-  <section style="background:#112059;border-top:1px solid rgba(107,159,255,0.12);padding:40px 0">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:rgba(27,79,216,0.12);border:1px solid rgba(27,79,216,0.3);border-radius:12px;padding:28px 32px">
-        <div style="display:flex;align-items:center;gap:16px">
-          <div style="width:44px;height:44px;background:rgba(27,79,216,0.25);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B9FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-          </div>
-          <div>
-            <div style="font-size:1rem;font-weight:700;color:#fff;margin-bottom:3px">SwiftShip courier integration — included free on every plan</div>
-            <div style="font-size:0.84rem;color:#8898C8">Multi-carrier booking, tracking, NDR management &amp; COD reconciliation — no extra licence fee</div>
-          </div>
-        </div>
-        <a href="javascript:void(0)" onclick="return showPage('demo')" style="flex-shrink:0;display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:#1B4FD8;color:#fff;border-radius:8px;font-size:0.88rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:background 0.15s" onmouseenter="this.style.background='#1741B8'" onmouseleave="this.style.background='#1B4FD8'">See SwiftShip features →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- responsive overrides for pricing cards on mobile -->
-  <style>
-  @media(max-width:900px){
-    #pricing-cards-grid{grid-template-columns:1fr!important}
-    #pricing-cards-grid>div:nth-child(2){transform:none!important;margin-bottom:16px}
-  }
-  </style>
-
-  <footer class="footer" style="background:#0C1C3E;border-top:1px solid rgba(107,159,255,0.1)"><div class="container"><div class="footer-bottom"><div class="footer-copy" style="color:#8898C8">© 2026 SendIt Logistics Private Limited · <a href="javascript:void(0)" onclick="return showPage('home')" style="color:#8898C8">← Back to Home</a></div><div class="footer-legal"><a href="javascript:void(0)" onclick="return showPage('privacy')" style="color:#8898C8">Privacy</a><a href="javascript:void(0)" onclick="return showPage('terms')" style="color:#8898C8">Terms</a></div></div></div></footer>
+  <footer class="footer"><div class="container"><div class="footer-bottom"><div class="footer-copy">© 2026 SendIt Logistics Private Limited · <a href="javascript:void(0)" onclick="return showPage('home')" style="color:var(--steel)">← Back to Home</a></div><div class="footer-legal"><a href="javascript:void(0)" onclick="return showPage('privacy')">Privacy</a><a href="javascript:void(0)" onclick="return showPage('terms')">Terms</a></div></div></div></footer>
 </div>
 
 <div class="page" id="page-about">
