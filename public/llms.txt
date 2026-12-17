@@ -20,6 +20,9 @@
 - [COD reconciliation](https://www.sendit.co.in/blog/cod-reconciliation)
 - [All articles](https://www.sendit.co.in/resources)
 
+## Company
+- [About Sendit](https://www.sendit.co.in/about)
+
 ## Contact
 - [Book a demo](https://www.sendit.co.in/demo)
 - [Contact](https://www.sendit.co.in/contact)
