@@ -3413,6 +3413,8 @@ html,body{overflow-x:clip}
   /* small labels readable */
   .stat-label,.trusted-label,.hub-card-sub,.hub-card-title,.footer-app-dl-label{font-size:11.5px}
 }
+.form-error{display:none;margin:0 0 12px;color:#B42318;font-size:.86rem;font-weight:600}
+.form-input.form-invalid,.form-select.form-invalid,.form-textarea.form-invalid{border-color:#D92D20!important}
 </style>
 </head>
 <body>
@@ -3492,7 +3494,7 @@ html,body{overflow-x:clip}
 </div>
 
 <!-- TOAST -->
-<div class="toast" id="toast"><div class="toast-icon" style="color:#2ECC71;display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></div><div class="toast-text"><div class="toast-title">Form submitted</div><div class="toast-sub">Our team will reach out within 24 hours</div></div></div>
+<div class="toast" id="toast"><div class="toast-icon" style="color:#2ECC71;display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></div><div class="toast-text"><div class="toast-title">Almost done</div><div class="toast-sub">Press Send in WhatsApp to share your request with our team</div></div></div>
 
 <!-- ═══ HOME PAGE ═══ -->
 <div class="page active" id="page-home">
@@ -6093,14 +6095,14 @@ button.wsg-row[aria-pressed="true"]{border-color:var(--wsg-purple);background:co
 
 <div class="page" id="page-demo">
   <section class="page-hero" style="padding-bottom:60px"><div class="container"><div class="page-hero-inner"><div class="breadcrumb"><a href="javascript:void(0)" onclick="return showPage('home')">Home</a> <span class="breadcrumb-sep">›</span> Book a Demo</div><div class="eyebrow eyebrow-light">Book a Demo</div><h1>See the platform in action.</h1><p>A 45-minute session with one of our solution engineers.</p></div></div></section>
-  <section class="form-page" style="padding-top:40px"><div class="container"><div class="form-layout"><div class="form-left animate-on-scroll"><div class="eyebrow">What to expect</div><h2>A real conversation, not a sales pitch.</h2><p>We'll audit your current carrier mix and warehouse setup, show you exactly how SwiftShip and/or WareSync would integrate, and give you a savings estimate before you commit to anything.</p></div><div class="animate-on-scroll"><div class="form-card"><h3>Book Your Demo</h3><div class="form-row"><div class="form-group"><label class="form-label">First Name *</label><input type="text" class="form-input" placeholder="Rahul"></div><div class="form-group"><label class="form-label">Last Name *</label><input type="text" class="form-input" placeholder="Sharma"></div></div><div class="form-group"><label class="form-label">Work Email *</label><input type="email" class="form-input" placeholder="rahul@yourbrand.com"></div><div class="form-group"><label class="form-label">Phone Number *</label><input type="tel" class="form-input" placeholder="+91 98XXXXXXXX"></div><div class="form-group"><label class="form-label">Company Name *</label><input type="text" class="form-input" placeholder="Your Brand Pvt Ltd"></div><div class="form-group"><label class="form-label">Monthly Shipment Volume</label><select class="form-select"><option>Under 500 shipments</option><option>500 – 2,000</option><option>2,000 – 10,000</option><option>10,000 – 50,000</option><option>50,000+</option></select></div><div class="form-group"><label class="form-label">Interested in</label><select class="form-select"><option>SwiftShip (Courier Orchestration)</option><option>WareSync (Warehouse Management)</option><option>3PL Services</option><option>Full platform + 3PL bundle</option></select></div><div class="form-group"><label class="form-label">Anything specific you'd like us to cover?</label><textarea class="form-textarea" placeholder="e.g. We have high RTO rates and want to see the NDR management tools"></textarea></div><button class="form-submit" onclick="submitForm()">Request Demo Slot</button><p class="form-disclaimer">By submitting, you agree to our <a href="javascript:void(0)" onclick="return showPage('privacy')" style="color:#1B4FD8">Privacy Policy</a>.</p></div></div></div></div></section>
+  <section class="form-page" style="padding-top:40px"><div class="container"><div class="form-layout"><div class="form-left animate-on-scroll"><div class="eyebrow">What to expect</div><h2>A real conversation, not a sales pitch.</h2><p>We'll audit your current carrier mix and warehouse setup, show you exactly how SwiftShip and/or WareSync would integrate, and give you a savings estimate before you commit to anything.</p></div><div class="animate-on-scroll"><div class="form-card" id="demoForm" data-form="Demo request"><h3 id="demoFormTitle">Book Your Demo</h3><div class="form-row"><div class="form-group"><label class="form-label">First Name *</label><input type="text" class="form-input" placeholder="Rahul"></div><div class="form-group"><label class="form-label">Last Name *</label><input type="text" class="form-input" placeholder="Sharma"></div></div><div class="form-group"><label class="form-label">Work Email *</label><input type="email" class="form-input" placeholder="rahul@yourbrand.com"></div><div class="form-group"><label class="form-label">Phone Number *</label><input type="tel" class="form-input" placeholder="+91 98XXXXXXXX"></div><div class="form-group"><label class="form-label">Company Name *</label><input type="text" class="form-input" placeholder="Your Brand Pvt Ltd"></div><div class="form-group"><label class="form-label">Monthly Orders / Shipments</label><select class="form-select" data-label="Monthly volume"><option>Under 500</option><option>500 – 2,000</option><option>2,000 – 10,000</option><option>10,000 – 50,000</option><option>50,000+</option></select></div><div class="form-group"><label class="form-label">Interested in</label><select class="form-select" id="demoProduct" data-label="Interested in"><option>SwiftShip (Courier Orchestration)</option><option>WareSync (Warehouse Management)</option><option value="BrandStack (Social Commerce)">BrandStack by Sendit (Social Commerce)</option><option>3PL Services</option><option>Full platform + 3PL bundle</option></select></div><div class="form-group"><label class="form-label">Anything specific you'd like us to cover?</label><textarea class="form-textarea" data-label="Notes" placeholder="e.g. We have high RTO rates and want to see the NDR management tools"></textarea></div><button type="button" class="form-submit" onclick="return submitForm(this)">Request Demo Slot</button><p class="form-disclaimer">Your request opens in WhatsApp, ready to send to our team. By submitting, you agree to our <a href="javascript:void(0)" onclick="return showPage('privacy')" style="color:#1B4FD8">Privacy Policy</a>.</p></div></div></div></div></section>
     <footer class="footer"><div class="container"><div class="footer-bottom"><div class="footer-copy">© 2026 SendIt Logistics Private Limited · <a href="javascript:void(0)" onclick="return showPage('home')" style="color:var(--steel)">← Back to Home</a></div><div class="footer-legal"><a href="javascript:void(0)" onclick="return showPage('privacy')">Privacy</a><a href="javascript:void(0)" onclick="return showPage('terms')">Terms</a></div></div></div></footer>
 </div>
 
 <!-- QUOTE FORM -->
 <div class="page" id="page-quote">
   <section class="page-hero" style="padding-bottom:60px"><div class="container"><div class="page-hero-inner"><div class="breadcrumb"><a href="javascript:void(0)" onclick="return showPage('home')">Home</a> <span class="breadcrumb-sep">›</span> Request a Quote</div><div class="eyebrow eyebrow-light">3PL Services</div><h1>Get a custom 3PL rate card in 48 hours.</h1><p>Tell us what you need and we'll come back with a detailed quote covering storage, delivery, and freight.</p></div></div></section>
-  <section class="form-page" style="padding-top:40px"><div class="container"><div class="form-layout"><div class="form-left animate-on-scroll"><div class="eyebrow">What to expect</div><h2>A rate card, not a vague proposal.</h2><p>We'll quote specific rates per sq ft, per shipment, and per tonne-km — not "starting from" ranges.</p></div><div class="animate-on-scroll"><div class="form-card"><h3>Request a Quote</h3><div class="form-row"><div class="form-group"><label class="form-label">First Name *</label><input type="text" class="form-input" placeholder="Priya"></div><div class="form-group"><label class="form-label">Last Name *</label><input type="text" class="form-input" placeholder="Nair"></div></div><div class="form-group"><label class="form-label">Work Email *</label><input type="email" class="form-input" placeholder="priya@brand.in"></div><div class="form-group"><label class="form-label">Phone Number *</label><input type="tel" class="form-input" placeholder="+91 98XXXXXXXX"></div><div class="form-group"><label class="form-label">Company Name *</label><input type="text" class="form-input" placeholder="Brand Pvt Ltd"></div><div class="form-group"><label class="form-label">Services Required</label><select class="form-select"><option>Warehousing only</option><option>Last-mile delivery only</option><option>FTL / PTL freight only</option><option>Full 3PL</option><option>Not sure — need guidance</option></select></div><div class="form-group"><label class="form-label">Preferred City / Hub</label><select class="form-select"><option>Bengaluru</option><option>Mumbai</option><option>Delhi NCR</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option><option>Multiple cities</option></select></div><div class="form-group"><label class="form-label">Additional Requirements</label><textarea class="form-textarea" placeholder="e.g. Cold chain storage needed, FSSAI compliance required"></textarea></div><button class="form-submit" onclick="submitForm()">Submit Quote Request</button><p class="form-disclaimer">Our commercial team will respond within 48 business hours with a detailed rate card.</p></div></div></div></div></section>
+  <section class="form-page" style="padding-top:40px"><div class="container"><div class="form-layout"><div class="form-left animate-on-scroll"><div class="eyebrow">What to expect</div><h2>A rate card, not a vague proposal.</h2><p>We'll quote specific rates per sq ft, per shipment, and per tonne-km — not "starting from" ranges.</p></div><div class="animate-on-scroll"><div class="form-card" id="quoteForm" data-form="Quote request"><h3>Request a Quote</h3><div class="form-row"><div class="form-group"><label class="form-label">First Name *</label><input type="text" class="form-input" placeholder="Priya"></div><div class="form-group"><label class="form-label">Last Name *</label><input type="text" class="form-input" placeholder="Nair"></div></div><div class="form-group"><label class="form-label">Work Email *</label><input type="email" class="form-input" placeholder="priya@brand.in"></div><div class="form-group"><label class="form-label">Phone Number *</label><input type="tel" class="form-input" placeholder="+91 98XXXXXXXX"></div><div class="form-group"><label class="form-label">Company Name *</label><input type="text" class="form-input" placeholder="Brand Pvt Ltd"></div><div class="form-group"><label class="form-label">Services Required</label><select class="form-select" data-label="Services"><option>Warehousing only</option><option>Last-mile delivery only</option><option>FTL / PTL freight only</option><option>Full 3PL</option><option>Not sure — need guidance</option></select></div><div class="form-group"><label class="form-label">Preferred City / Hub</label><select class="form-select" data-label="City"><option>Bengaluru</option><option>Mumbai</option><option>Delhi NCR</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option><option>Multiple cities</option></select></div><div class="form-group"><label class="form-label">Additional Requirements</label><textarea class="form-textarea" data-label="Notes" placeholder="e.g. Cold chain storage needed, FSSAI compliance required"></textarea></div><button type="button" class="form-submit" onclick="return submitForm(this)">Submit Quote Request</button><p class="form-disclaimer">Your request opens in WhatsApp, ready to send to our team. Our commercial team will respond within 48 business hours with a detailed rate card.</p></div></div></div></div></section>
     <footer class="footer"><div class="container"><div class="footer-bottom"><div class="footer-copy">© 2026 SendIt Logistics Private Limited · <a href="javascript:void(0)" onclick="return showPage('home')" style="color:var(--steel)">← Back to Home</a></div><div class="footer-legal"><a href="javascript:void(0)" onclick="return showPage('privacy')">Privacy</a><a href="javascript:void(0)" onclick="return showPage('terms')">Terms</a></div></div></div></footer>
 </div>
 
@@ -7519,7 +7521,7 @@ tracking = client.tracking.<span class="cf">get</span>(<span class="cs">"DLV-772
           <h1>Sell smarter. Ship seamlessly. <span>Grow confidently.</span></h1>
           <p>One platform for brands that sell on Instagram and WhatsApp. Capture every lead, take orders in chat, ship with Sendit and see which campaigns bring delivered revenue. From first enquiry to final delivery.</p>
           <div class="bs-ctas">
-            <a class="btn btn-primary btn-lg btn-arrow" href="javascript:void(0)" onclick="return showPage('demo')">Book a BrandStack Demo</a>
+            <a class="btn btn-primary btn-lg btn-arrow" href="javascript:void(0)" onclick="return bookDemo('BrandStack')">Book a BrandStack Demo</a>
             <a class="btn btn-secondary btn-lg" href="/media/brandstack/brandstack-brochure.pdf" target="_blank" rel="noopener">Download Brochure (PDF)</a>
           </div>
         </div>
@@ -7556,7 +7558,7 @@ tracking = client.tracking.<span class="cf">get</span>(<span class="cs">"DLV-772
           <div class="eyebrow">See It In 60 Seconds</div>
           <h2>BrandStack, from first enquiry to final delivery.</h2>
           <p>A one-minute walkthrough of how a brand captures leads, takes orders in chat and ships every order with Sendit.</p>
-          <a class="btn btn-primary btn-lg btn-arrow" href="javascript:void(0)" onclick="return showPage('demo')">Book a BrandStack Demo</a>
+          <a class="btn btn-primary btn-lg btn-arrow" href="javascript:void(0)" onclick="return bookDemo('BrandStack')">Book a BrandStack Demo</a>
         </div>
         <div class="bs-reel-frame animate-on-scroll">
           <video class="bs-reel" controls playsinline preload="none" poster="/media/brandstack/brandstack-reel-poster.jpg" width="540" height="960" aria-label="BrandStack 60-second walkthrough video">
@@ -7611,7 +7613,7 @@ tracking = client.tracking.<span class="cf">get</span>(<span class="cs">"DLV-772
     <div class="container">
       <div class="cta-inner">
         <div class="cta-text"><h2>See BrandStack with your own catalogue.</h2><p>Book a walkthrough and we'll show you how leads, orders and shipping come together for your brand.</p></div>
-        <div class="cta-actions"><a class="btn btn-primary btn-lg btn-arrow" href="javascript:void(0)" onclick="return showPage('demo')">Book a Demo</a><a class="btn btn-secondary" href="https://wa.me/919972460957?text=Hi%2C%20I%20want%20to%20know%20more%20about%20BrandStack" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+        <div class="cta-actions"><a class="btn btn-primary btn-lg btn-arrow" href="javascript:void(0)" onclick="return bookDemo('BrandStack')">Book a Demo</a><a class="btn btn-secondary" href="https://wa.me/919972460957?text=Hi%2C%20I%20want%20to%20know%20more%20about%20BrandStack" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
       </div>
     </div>
   </section>
@@ -7740,7 +7742,40 @@ window.addEventListener('popstate', function(e) {
 })();
 function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); document.body.style.overflow = 'hidden'; }
 function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); document.body.style.overflow = ''; }
-function submitForm() { showToast(); return false; }
+function bookDemo(product) {
+  var sel = document.getElementById('demoProduct'), t = document.getElementById('demoFormTitle');
+  if (sel && product) { for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value.indexOf(product) === 0) { sel.selectedIndex = i; break; } } }
+  if (t) t.textContent = product === 'BrandStack' ? 'Book Your BrandStack Demo' : 'Book Your Demo';
+  window.__demoProduct = product || '';
+  var r = showPage('demo');
+  window.__demoProduct = '';
+  return r;
+}
+function submitForm(btn) {
+  var card = btn && btn.closest ? btn.closest('.form-card') : null;
+  if (!card) { showToast(); return false; }
+  var lines = [], missing = [], bad = '';
+  card.querySelectorAll('.form-group').forEach(function (g) {
+    var lab = g.querySelector('.form-label'), f = g.querySelector('input,select,textarea');
+    if (!lab || !f) return;
+    var name = f.getAttribute('data-label') || lab.textContent.replace(/\s*\*\s*$/, '').trim();
+    var v = (f.value || '').trim();
+    var req = /\*\s*$/.test(lab.textContent);
+    f.classList.remove('form-invalid');
+    if (req && !v) { missing.push(name); f.classList.add('form-invalid'); }
+    if (v && f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { bad = 'Please check the email address.'; f.classList.add('form-invalid'); }
+    if (v && f.type === 'tel' && v.replace(/\D/g, '').length < 10) { bad = 'Please check the phone number.'; f.classList.add('form-invalid'); }
+    if (v) lines.push(name + ': ' + v);
+  });
+  var err = card.querySelector('.form-error');
+  if (!err) { err = document.createElement('p'); err.className = 'form-error'; err.setAttribute('role', 'alert'); btn.parentNode.insertBefore(err, btn); }
+  if (missing.length || bad) { err.textContent = missing.length ? 'Please fill in: ' + missing.join(', ') + '.' : bad; err.style.display = 'block'; return false; }
+  err.style.display = 'none';
+  var msg = 'Hi Sendit, ' + (card.getAttribute('data-form') || 'Enquiry') + ' from sendit.co.in\n' + lines.join('\n');
+  window.open('https://wa.me/919972460957?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  showToast();
+  return false;
+}
 function showToast() { const toast = document.getElementById('toast'); toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 4000); }
 function initScrollAnimations() {
   const els = document.querySelectorAll('.page.active .animate-on-scroll');
@@ -8374,7 +8409,7 @@ window.SendIt.clearFavicon = function() {
   window.bsBarClose=function(){ try{ localStorage.setItem(KEY,'1'); }catch(e){} document.body.classList.remove('bs-bar-on'); return false; };
   var orig=window.showPage;
   if (typeof orig==='function') {
-    window.showPage=function(pageId, pushState){ var r=orig.apply(this, arguments); sync(pageId); return r; };
+    window.showPage=function(pageId, pushState){ var r=orig.apply(this, arguments); sync(pageId); if (pageId==='demo' && !window.__demoProduct) { var t=document.getElementById('demoFormTitle'); if (t) t.textContent='Book Your Demo'; } return r; };
   }
   var active=document.querySelector('.page.active');
   sync(active ? active.id.replace(/^page-/,'') : 'home');
