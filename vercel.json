@@ -5,163 +5,103 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "0",
-      "destination": [
-        "/products/swiftship",
-        "/swiftship"
-      ],
+      "source": "/products/swiftship",
+      "destination": "/swiftship",
       "permanent": true
     },
     {
-      "source": "1",
-      "destination": [
-        "/products/waresync",
-        "/waresync"
-      ],
+      "source": "/products/waresync",
+      "destination": "/waresync",
       "permanent": true
     },
     {
-      "source": "2",
-      "destination": [
-        "/solutions/3pl-fulfillment",
-        "/3pl"
-      ],
+      "source": "/solutions/3pl-fulfillment",
+      "destination": "/3pl",
       "permanent": true
     },
     {
-      "source": "3",
-      "destination": [
-        "/solutions/3pl",
-        "/3pl"
-      ],
+      "source": "/solutions/3pl",
+      "destination": "/3pl",
       "permanent": true
     },
     {
-      "source": "4",
-      "destination": [
-        "/solutions/warehousing",
-        "/warehousing"
-      ],
+      "source": "/solutions/warehousing",
+      "destination": "/warehousing",
       "permanent": true
     },
     {
-      "source": "5",
-      "destination": [
-        "/solutions/last-mile-delivery",
-        "/lastmile"
-      ],
+      "source": "/solutions/last-mile-delivery",
+      "destination": "/lastmile",
       "permanent": true
     },
     {
-      "source": "6",
-      "destination": [
-        "/solutions/ftl-ptl-freight",
-        "/ftlptl"
-      ],
+      "source": "/solutions/ftl-ptl-freight",
+      "destination": "/ftlptl",
       "permanent": true
     },
     {
-      "source": "7",
-      "destination": [
-        "/company/about",
-        "/about"
-      ],
+      "source": "/company/about",
+      "destination": "/about",
       "permanent": true
     },
     {
-      "source": "8",
-      "destination": [
-        "/company/contact",
-        "/contact"
-      ],
+      "source": "/company/contact",
+      "destination": "/contact",
       "permanent": true
     },
     {
-      "source": "9",
-      "destination": [
-        "/book-a-demo",
-        "/demo"
-      ],
+      "source": "/book-a-demo",
+      "destination": "/demo",
       "permanent": true
     },
     {
-      "source": "10",
-      "destination": [
-        "/request-a-quote",
-        "/quote"
-      ],
+      "source": "/request-a-quote",
+      "destination": "/quote",
       "permanent": true
     },
     {
-      "source": "11",
-      "destination": [
-        "/legal/privacy-policy",
-        "/privacy"
-      ],
+      "source": "/legal/privacy-policy",
+      "destination": "/privacy",
       "permanent": true
     },
     {
-      "source": "12",
-      "destination": [
-        "/legal/terms-of-service",
-        "/terms"
-      ],
+      "source": "/legal/terms-of-service",
+      "destination": "/terms",
       "permanent": true
     },
     {
-      "source": "13",
-      "destination": [
-        "/blog-rto",
-        "/blog/reduce-rto-india"
-      ],
+      "source": "/blog-rto",
+      "destination": "/blog/reduce-rto-india",
       "permanent": true
     },
     {
-      "source": "14",
-      "destination": [
-        "/blog-cycle",
-        "/blog/cycle-count-vs-full-stock-audit"
-      ],
+      "source": "/blog-cycle",
+      "destination": "/blog/cycle-count-vs-full-stock-audit",
       "permanent": true
     },
     {
-      "source": "15",
-      "destination": [
-        "/blog-sla",
-        "/blog/india-courier-sla-benchmark-q2-2026"
-      ],
+      "source": "/blog-sla",
+      "destination": "/blog/india-courier-sla-benchmark-q2-2026",
       "permanent": true
     },
     {
-      "source": "16",
-      "destination": [
-        "/blog-cod",
-        "/blog/cod-reconciliation"
-      ],
+      "source": "/blog-cod",
+      "destination": "/blog/cod-reconciliation",
       "permanent": true
     },
     {
-      "source": "17",
-      "destination": [
-        "/blog-ftl",
-        "/blog/ftl-vs-ptl-fmcg-distribution"
-      ],
+      "source": "/blog-ftl",
+      "destination": "/blog/ftl-vs-ptl-fmcg-distribution",
       "permanent": true
     },
     {
-      "source": "18",
-      "destination": [
-        "/blog-ftlptl",
-        "/blog/ftl-vs-ptl-fmcg-distribution"
-      ],
+      "source": "/blog-ftlptl",
+      "destination": "/blog/ftl-vs-ptl-fmcg-distribution",
       "permanent": true
     },
     {
-      "source": "19",
-      "destination": [
-        "/blog-d2c",
-        "/blog/d2c-per-order-logistics-cost"
-      ],
+      "source": "/blog-d2c",
+      "destination": "/blog/d2c-per-order-logistics-cost",
       "permanent": true
     }
   ],
