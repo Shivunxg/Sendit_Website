@@ -8001,8 +8001,8 @@ function initPricingSlider() {
     slider.style.background = 'linear-gradient(to right,#1B4FD8 ' + pct + '%,#e5e7ef ' + pct + '%)';
     if (!bizPrice) return;
     if (idx === 0) {
-      bizPrice.textContent = '0';
-      if (bizSub) bizSub.textContent = 'Starter is free up to 100 orders a month';
+      bizPrice.textContent = '1,000';
+      if (bizSub) bizSub.textContent = '\u20b91,000 fixed fee + \u20b94 per order';
     } else if (idx === steps.length - 1) {
       bizPrice.textContent = 'Custom';
       if (bizSub) bizSub.textContent = 'Contact us for enterprise pricing';
