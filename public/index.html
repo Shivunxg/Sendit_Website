@@ -3372,13 +3372,55 @@ body.bs-bar-on .nav{top:44px}
 @media (max-width:520px){#page-brandstack .bs-steps,#page-brandstack .bs-stats{grid-template-columns:1fr}}
 </style>
 
+<style id="mobile-fixes">
+/* ── Phone layout fixes and BrandStack reel (Dec 2026) ───────────── */
+html,body{overflow-x:clip}
+.netmap-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:32px}
+.netmap-kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.netmap-kpis .kpi-card{min-width:0}
+@media (max-width:900px){.netmap-grid{grid-template-columns:1fr;gap:28px}}
+#page-brandstack .bs-steps.bs-steps-3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){#page-brandstack .bs-steps.bs-steps-3{grid-template-columns:1fr}}
+.nav-bs-by{font-size:.72rem;font-weight:600;color:var(--steel,#6E737A);letter-spacing:0}
+/* BrandStack 60-second reel */
+#page-brandstack .bs-reel-section{padding:80px 0;background:#F3F6FC}
+#page-brandstack .bs-reel-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+#page-brandstack .bs-reel-copy h2{margin:10px 0 14px}
+#page-brandstack .bs-reel-copy p{color:var(--t-body,#4A4F57);line-height:1.7;margin-bottom:24px;max-width:520px}
+#page-brandstack .bs-reel-frame{max-width:340px;width:100%;justify-self:center}
+#page-brandstack .bs-reel{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:22px;background:#101B3D;box-shadow:0 18px 50px rgba(16,27,61,.25);object-fit:cover}
+@media (max-width:900px){#page-brandstack .bs-reel-section{padding:56px 0}#page-brandstack .bs-reel-grid{grid-template-columns:1fr;gap:28px;text-align:center}#page-brandstack .bs-reel-copy p{margin-left:auto;margin-right:auto}#page-brandstack .bs-reel-frame{max-width:300px}}
+#page-brandstack .bs-reel-frame .bs-caption{color:#6E737A;text-align:center;margin-top:10px;font-size:.8rem}
+/* dark CTA bands: second button was dark text on black */
+.cta-band .btn-secondary{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important}
+.cta-band .btn-secondary:hover{border-color:#fff!important;background:rgba(255,255,255,.08)!important}
+/* SenditPlus dark hero: readable buttons */
+.sp-hero .btn-primary{background:#fff!important;color:#0B1220!important;border-color:#fff!important}
+.sp-hero .btn-secondary{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.6)!important}
+@media (max-width:620px){
+  /* one bottom card at a time: the app banner waits until the cookie choice is made */
+  body:has(.cookie-badge.visible) #seller-app-banner{transform:translateY(100%)!important}
+  body:has(#seller-app-banner.show):not(:has(.cookie-badge.visible)) .wac,
+  body:has(#seller-app-banner.show):not(:has(.cookie-badge.visible)) .sp-wa-float{bottom:78px}
+  .cookie-badge{padding:12px 14px}
+  /* bigger tap targets */
+  .footer-links{gap:2px}
+  .footer-links a{display:inline-block;padding:8px 0}
+  .footer-legal a,.footer-copy a{display:inline-block;padding:8px 4px}
+  .cookie-badge-close{min-width:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center}
+  .sab-close{min-width:40px;min-height:40px;justify-content:center}
+  #bs-bar .bs-bar-cta{display:inline-block;padding-top:8px;padding-bottom:8px}
+  /* small labels readable */
+  .stat-label,.trusted-label,.hub-card-sub,.hub-card-title,.footer-app-dl-label{font-size:11.5px}
+}
+</style>
 </head>
 <body>
 
 <!-- NAV -->
 <!-- BrandStack launch banner: home page only, closes for good once dismissed -->
 <div id="bs-bar" role="region" aria-label="BrandStack announcement">
-  <img src="/brandstack/brandstack-app-icon.png" alt="" width="24" height="24">
+  <img src="/media/brandstack/brandstack-app-icon.png" alt="" width="24" height="24">
   <span class="bs-bar-text"><span class="bs-bar-long"><b>New: BrandStack by Sendit.</b> Sell on Instagram &amp; WhatsApp, ship with SwiftShip.</span><span class="bs-bar-short"><b>New: BrandStack by Sendit</b></span></span>
   <a class="bs-bar-cta" href="/brandstack" onclick="return showPage('brandstack')">Explore →</a>
   <button type="button" class="bs-bar-close" aria-label="Close announcement" onclick="return bsBarClose()">×</button>
@@ -3404,7 +3446,7 @@ body.bs-bar-on .nav{top:44px}
             </a>
             <a class="mega-item" href="/brandstack" onclick="return showPage('brandstack')">
               <div class="mega-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;color:#2945E8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></div>
-              <div><div class="mega-label">BrandStack <span class="nav-bs-new">New</span></div><div class="mega-desc">Social commerce: Instagram &amp; WhatsApp leads, orders and shipping in one place</div></div>
+              <div><div class="mega-label">BrandStack <span class="nav-bs-by">by Sendit</span> <span class="nav-bs-new">New</span></div><div class="mega-desc">Social commerce: Instagram &amp; WhatsApp leads, orders and shipping in one place</div></div>
             </a>
           </div>
         </div>
@@ -3443,7 +3485,7 @@ body.bs-bar-on .nav{top:44px}
     <img fetchpriority="high" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBzdGFuZGFsb25lPSJubyI/Pgo8IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDIwMDEwOTA0Ly9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9UUi8yMDAxL1JFQy1TVkctMjAwMTA5MDQvRFREL3N2ZzEwLmR0ZCI+CjxzdmcgdmVyc2lvbj0iMS4wIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiB3aWR0aD0iNDYyLjAwMDAwMHB0IiBoZWlnaHQ9IjE4Ny4wMDAwMDBwdCIgdmlld0JveD0iMCAwIDQ2Mi4wMDAwMDAgMTg3LjAwMDAwMCIKIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIG1lZXQiPgoKPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4wMDAwMDAsMTg3LjAwMDAwMCkgc2NhbGUoMC4xMDAwMDAsLTAuMTAwMDAwKSIKZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSJub25lIj4KPHBhdGggZD0iTTM0NzMgMTYwOSBjLTExOCAtMjAgLTI0NyAtOTAgLTMyNCAtMTc3IC01OCAtNjYgLTExNiAtMTkxIC0xMzAKLTI4MSAtMjAgLTEzNCAxMiAtMjc4IDg4IC0zOTAgbDM4IC01NiA1IDc1IDUgNzUgODUgMCA4NSAwIDMgLTE0MyAzIC0xNDMgMzIKLTE0IGMxOCAtNyA0OSAtMTYgNzAgLTIwIGwzNyAtNyAwIDE5NSAwIDE5NiAtNDcgMyAtNDggMyAtMyA2MiAtMyA2MiA0OCAzIDQ4CjMgMyA3MyAzIDcyIDg0IDAgODQgMCAzIC03MiAzIC03MyAxMDcgLTMgMTA3IC0zIDMgNTEgMyA1MCA5MCAtODQgOTAgLTg0IC05MgotOTQgLTkzIC05MyAwIDYzIDAgNjIgLTEwNSAwIC0xMDUgMCAwIC0xOTYgMCAtMTk2IDM4IDYgYzY4IDEzIDE3NSA3MSAyNDAKMTMxIDE0MyAxMzIgMjA2IDMyMyAxNjggNTA1IC00OCAyMjcgLTIxNSAzOTMgLTQzOSA0MzUgLTg2IDE2IC0xMDcgMTcgLTE4NCA0egptLTE3MiAtNTY4IGMyMCAtMjAgMjkgLTM5IDI5IC02MSAwIC00MiAtNDcgLTkwIC04OCAtOTAgLTM3IDAgLTc4IDMxIC04NiA2NgotMTQgNTUgMzMgMTEzIDkyIDExNCAxMyAwIDM3IC0xMyA1MyAtMjl6Ii8+CjxwYXRoIGQ9Ik0yNjcwIDkwNCBjMCAtOTUgMCAtOTYgLTIyIC04OSAtMTA1IDMyIC0xODMgMjUgLTI2MSAtMjUgLTExNiAtNzMKLTE1MCAtMjU5IC02OSAtMzc5IDcyIC0xMDcgMjE2IC0xNDUgMzMwIC04OCA0OCAyNCA1MCAyNCA1NSA2IDQgLTE2IDE1IC0xOQo3MSAtMTkgbDY2IDAgMCAzNDUgMCAzNDUgLTg1IDAgLTg1IDAgMCAtOTZ6IG0tMzMgLTI0NSBjMjIgLTE5IDQzIC02NSA0MyAtOTYKMCAtMzggLTM0IC05MSAtNjYgLTEwMyAtNTIgLTIwIC05NCAtMTIgLTEzMCAyNCAtMjkgMjkgLTM0IDQxIC0zNCA3OSAwIDk4CjExNCAxNTYgMTg3IDk2eiIvPgo8cGF0aCBkPSJNNjUzIDk4MCBjLTg1IC0xOCAtMTQzIC02NyAtMTYzIC0xMzggLTE0IC01MSAtMTMgLTg2IDUgLTEyOSAzMCAtNzEKNjMgLTkzIDE5MSAtMTI5IDEwOSAtMzAgMTI0IC0zOCAxMjQgLTczIDAgLTM3IC0yMyAtNTYgLTcwIC01NiAtNDAgMCAtODAgMjYKLTgwIDUyIDAgMTAgLTIyIDEzIC05NSAxMyAtNTIgMCAtOTUgLTQgLTk1IC04IDAgLTUgNyAtMzEgMTUgLTU5IDIwIC02OCA4MgotMTI1IDE1NCAtMTQzIDExNCAtMjcgMjUxIDAgMzA4IDYyIDUxIDU1IDY5IDE1OCAzNyAyMjEgLTM1IDY5IC03MiA5MiAtMjAzCjEyNyAtNzcgMjEgLTEyMSA0NiAtMTIxIDY5IDAgMjIgMzQgNDEgNzEgNDEgMzQgMCA0MyAtNSA1NyAtMzAgMTcgLTMwIDE4IC0zMAoxMDUgLTMwIGw4OSAwIC03IDQzIGMtMTMgNzYgLTU2IDEyOSAtMTI3IDE1NiAtNDAgMTUgLTE0NyAyMSAtMTk1IDExeiIvPgo8cGF0aCBkPSJNMTI3MSA4MzAgYy0xMzMgLTI4IC0yMjEgLTE1MCAtMjA4IC0yOTEgMTIgLTE0MCAxMjIgLTIzOCAyNjggLTIzOQoxMTYgMCAxOTUgNDIgMjQzIDEzMCBsMjcgNTAgLTkwIDAgYy01MCAwIC05MSAtNCAtOTEgLTggMCAtMTUgLTQ5IC0zMiAtOTEKLTMyIC0zMSAwIC00NyA3IC03MCAyOSAtNTggNTggLTUwIDYxIDE2MSA2MSBsMTkwIDAgMCA1MyBjMCA2NCAtMzYgMTQzIC04MwoxODMgLTY2IDU2IC0xNjggODEgLTI1NiA2NHogbTE0MCAtMTU5IGMxNiAtMTYgMjkgLTM0IDI5IC00MCAwIC03IC0zNyAtMTEKLTEwNSAtMTEgbC0xMDYgMCAxNiAzMCBjMjAgMzggNDEgNDkgOTMgNTAgMzUgMCA0OSAtNiA3MyAtMjl6Ii8+CjxwYXRoIGQ9Ik0xOTA1IDgxNCBjLTE2IC04IC0zOCAtMjIgLTQ3IC0zMSAtMTYgLTE0IC0xOCAtMTMgLTI5IDExIC0xMSAyNAotMTcgMjYgLTcxIDI2IGwtNTggMCAwIC0yNTUgMCAtMjU1IDg1IDAgODUgMCAwIDE1NSBjMCAxNjUgNyAxOTYgNDcgMjE0IDM1CjE2IDYwIDE0IDgzIC05IDE4IC0xOCAyMCAtMzMgMjAgLTE5MCBsMCAtMTcxIDg4IDMgODcgMyAwIDE4MCBjMCAxOTQgLTYgMjI2Ci01NCAyNzggLTE0IDE2IC0zOCAzNSAtNTMgNDMgLTM3IDE5IC0xNDUgMTggLTE4MyAtMnoiLz4KPHBhdGggZD0iTTMxNjAgNDk1IGwwIC0xODUgODUgMCA4NSAwIDAgMTI4IDAgMTI3IC0zOCAyMiBjLTIxIDEyIC01NyAzOCAtODEKNTcgLTI0IDIwIC00NSAzNiAtNDcgMzYgLTIgMCAtNCAtODMgLTQgLTE4NXoiLz4KPHBhdGggZD0iTTM0NzIgNDY1IGM1IC01OSAyNCAtOTQgNzIgLTEyOSAyMyAtMTcgNDUgLTIyIDEzMiAtMjQgbDEwNCAtNCAwIDc2CjAgNzYgLTQzIDAgYy00NSAwIC04NyAyMiAtODcgNDYgMCAxMSAtMTggMTQgLTkxIDE0IGwtOTEgMCA0IC01NXoiLz4KPC9nPgo8L3N2Zz4K" alt="SendIt" class="sendit-logo-img">
     <button class="mobile-close" onclick="closeMobileNav()">✕</button>
   </div>
-  <div class="mobile-section"><div class="mobile-section-title">Products</div><div class="mobile-links"><a class="mobile-link" href="javascript:void(0)" onclick="showPage('swiftship');closeMobileNav();return false">SwiftShip — Courier Orchestration</a><a class="mobile-link" href="javascript:void(0)" onclick="showPage('waresync');closeMobileNav();return false">WareSync — Warehouse Management</a><a class="mobile-link" href="/brandstack" onclick="showPage('brandstack');closeMobileNav();return false">BrandStack — Social Commerce <span class="nav-bs-new">New</span></a></div></div>
+  <div class="mobile-section"><div class="mobile-section-title">Products</div><div class="mobile-links"><a class="mobile-link" href="javascript:void(0)" onclick="showPage('swiftship');closeMobileNav();return false">SwiftShip — Courier Orchestration</a><a class="mobile-link" href="javascript:void(0)" onclick="showPage('waresync');closeMobileNav();return false">WareSync — Warehouse Management</a><a class="mobile-link" href="/brandstack" onclick="showPage('brandstack');closeMobileNav();return false">BrandStack by Sendit — Social Commerce <span class="nav-bs-new">New</span></a></div></div>
   <div class="mobile-section"><div class="mobile-section-title">Solutions</div><div class="mobile-links"><a class="mobile-link" href="javascript:void(0)" onclick="showPage('warehousing');closeMobileNav();return false">Managed Warehousing</a><a class="mobile-link" href="javascript:void(0)" onclick="showPage('lastmile');closeMobileNav();return false">Last-Mile Delivery</a><a class="mobile-link" href="javascript:void(0)" onclick="showPage('ftlptl');closeMobileNav();return false">FTL / PTL Freight</a><a class="mobile-link" href="javascript:void(0)" onclick="showPage('3pl');closeMobileNav();return false">3PL Fulfillment</a><a class="mobile-link" href="javascript:void(0)" onclick="showPage('allinonemarketing');closeMobileNav();return false">SenditPlus Growth Services</a></div></div>
   <div class="mobile-section"><div class="mobile-section-title">Industries</div><div class="mobile-links"><a class="mobile-link" href="javascript:void(0)" onclick="showPage('industry-d2c');closeMobileNav();return false">D2C & E-Commerce</a><a class="mobile-link" href="javascript:void(0)" onclick="showPage('industry-fmcg');closeMobileNav();return false">FMCG & CPG</a><a class="mobile-link" href="javascript:void(0)" onclick="showPage('industry-retail');closeMobileNav();return false">Retail & Omnichannel</a><a class="mobile-link" href="javascript:void(0)" onclick="showPage('industry-manufacturing');closeMobileNav();return false">Manufacturing</a><a class="mobile-link" href="javascript:void(0)" onclick="showPage('industry-b2b');closeMobileNav();return false">B2B & Wholesale</a></div></div><div class="mobile-section"><div class="mobile-links"><a class="mobile-link" href="javascript:void(0)" onclick="showPage('track');closeMobileNav();return false">Track Order</a></div></div><div class="mobile-section"><div class="mobile-section-title">Company</div><div class="mobile-links"><a class="mobile-link" href="javascript:void(0)" onclick="showPage('pricing');closeMobileNav();return false">Pricing</a><a class="mobile-link" href="javascript:void(0)" onclick="showPage('about');closeMobileNav();return false">About Us</a><a class="mobile-link" href="javascript:void(0)" onclick="showPage('resources');closeMobileNav();return false">Resources</a></div></div>
   <div class="mobile-ctas"><a class="btn btn-primary btn-lg" href="javascript:void(0)" onclick="showPage('demo');closeMobileNav();return false">Book a Demo</a><a class="btn btn-secondary btn-lg" href="javascript:void(0)" onclick="showPage('login');closeMobileNav();return false">Login</a></div>
@@ -3866,7 +3908,7 @@ body.bs-bar-on .nav{top:44px}
         <a class="pillar-card" href="javascript:void(0)" onclick="return showPage('3pl')"><div class="pillar-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1B4FD8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v9a2 2 0 0 1-2 2h-1"/><circle cx="9" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div><h3>3PL Operations</h3><p>Physical logistics infrastructure you can outsource entirely. Managed warehouses, owned + aggregated rider fleet, and FTL/PTL freight.</p><div class="pillar-features"><span class="pillar-feat">Managed warehousing (ambient + cold)</span><span class="pillar-feat">Last-mile delivery network</span><span class="pillar-feat">FTL & PTL freight lanes</span><span class="pillar-feat">Value-added services (kitting, QC)</span><span class="pillar-feat">SLA-backed operations</span></div><span class="pillar-link">Explore 3PL Services →</span></a>
       </div>
       <a class="bs-strip animate-on-scroll" href="/brandstack" onclick="return showPage('brandstack')">
-        <img src="/brandstack/brandstack-app-icon.png" alt="" width="52" height="52" loading="lazy">
+        <img src="/media/brandstack/brandstack-app-icon.png" alt="" width="52" height="52" loading="lazy">
         <div class="bs-strip-copy"><span class="bs-strip-tag">New from Sendit</span><strong>BrandStack: the selling layer on top of this stack.</strong><span>Capture Instagram and WhatsApp leads, take orders in chat and ship every order through SwiftShip.</span></div>
         <span class="bs-strip-link">Explore BrandStack →</span>
       </a>
@@ -4038,13 +4080,13 @@ body.bs-bar-on .nav{top:44px}
   <!-- NETWORK MAP -->
   <section class="network-map-section">
     <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:32px;">
+      <div class="netmap-grid">
         <div class="animate-on-scroll">
           <div class="eyebrow eyebrow-light">Network Coverage</div>
           <h2 class="text-dark">Infrastructure across India, not just metros</h2>
           <p style="color:var(--steel);margin-top:12px;line-height:1.7;">Hub nodes in every major state. PIN code-level delivery coverage from Kashmir to Kanyakumari. FTL/PTL lane density across the golden quadrilateral and beyond.</p>
         </div>
-        <div class="animate-on-scroll" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="animate-on-scroll netmap-kpis">
           <div class="kpi-card"><div class="kpi-val">8</div><div class="kpi-label">States served</div></div>
           <div class="kpi-card"><div class="kpi-val">12</div><div class="kpi-label">Warehouse nodes</div></div>
           <div class="kpi-card"><div class="kpi-val">120+</div><div class="kpi-label">FTL/PTL lanes</div></div>
@@ -7472,17 +7514,17 @@ tracking = client.tracking.<span class="cf">get</span>(<span class="cs">"DLV-772
     <div class="container">
       <div class="bs-hero-grid">
         <div>
-          <img class="bs-logo" src="/brandstack/brandstack-logo-for-dark-bg.png" alt="BrandStack by Sendit" width="220" height="75">
+          <img class="bs-logo" src="/media/brandstack/brandstack-logo-for-dark-bg.png" alt="BrandStack by Sendit" width="220" height="75">
           <div class="bs-eyebrow">Social commerce OS · A product of Sendit</div>
           <h1>Sell smarter. Ship seamlessly. <span>Grow confidently.</span></h1>
           <p>One platform for brands that sell on Instagram and WhatsApp. Capture every lead, take orders in chat, ship with Sendit and see which campaigns bring delivered revenue. From first enquiry to final delivery.</p>
           <div class="bs-ctas">
             <a class="btn btn-primary btn-lg btn-arrow" href="javascript:void(0)" onclick="return showPage('demo')">Book a BrandStack Demo</a>
-            <a class="btn btn-secondary btn-lg" href="/brandstack/brandstack-brochure.pdf" target="_blank" rel="noopener">Download Brochure (PDF)</a>
+            <a class="btn btn-secondary btn-lg" href="/media/brandstack/brandstack-brochure.pdf" target="_blank" rel="noopener">Download Brochure (PDF)</a>
           </div>
         </div>
         <div>
-          <div class="bs-visual"><img src="/brandstack/brandstack-whatsapp-concept.jpg" alt="BrandStack concept screen: a WhatsApp order confirmed in chat, with automated order, shipping and cart recovery messages" width="904" height="732" loading="lazy"></div>
+          <div class="bs-visual"><img src="/media/brandstack/brandstack-whatsapp-concept.jpg" alt="BrandStack concept screen: a WhatsApp order confirmed in chat, with automated order, shipping and cart recovery messages" width="904" height="732" loading="lazy"></div>
           <div class="bs-caption">Concept interface · sample data</div>
         </div>
       </div>
@@ -7497,12 +7539,31 @@ tracking = client.tracking.<span class="cf">get</span>(<span class="cs">"DLV-772
         <p>Most social sellers juggle DMs, WhatsApp chats, spreadsheets and courier portals. BrandStack brings them together.</p>
       </div>
       <div class="features-grid animate-on-scroll">
-        <div class="feature-card"><div class="feat-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h4>Every lead in one list</h4><p>Enquiries from Instagram DMs and Meta ads land in one Leads list, with status from New to Won and an owner for each. Google Ads lead forms <span class="bs-soon">Coming soon</span></p></div>
+        <div class="feature-card"><div class="feat-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h4>Lead management</h4><p>Enquiries from Instagram DMs, Meta ads and Google Ads lead forms land in one Leads list, with status from New to Won and an owner for each.</p></div>
         <div class="feature-card"><div class="feat-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></div><h4>Sell inside the chat</h4><p>Show products on WhatsApp, take orders in the conversation and confirm them instantly. Every order lands in BrandStack.</p></div>
         <div class="feature-card"><div class="feat-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div><h4>One dashboard, full control</h4><p>Products and stock, orders and customers, coupons and offers. Run the whole store from one place.</p></div>
         <div class="feature-card"><div class="feat-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h4>Ship with SwiftShip</h4><p>Take UPI, card and cash-on-delivery orders, then print labels and book couriers through SwiftShip by Sendit.</p></div>
         <div class="feature-card"><div class="feat-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><h4>Keep buyers updated</h4><p>Order confirmations, shipping updates, delivery issue alerts and cart recovery on WhatsApp. Automatic shipping updates <span class="bs-soon">Coming soon</span></p></div>
         <div class="feature-card"><div class="feat-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h4>Measure delivered revenue</h4><p>See which campaigns lead to orders that were actually delivered, with delivered return on ad spend and an ad-to-delivery funnel.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bs-reel-section" id="bs-reel">
+    <div class="container">
+      <div class="bs-reel-grid">
+        <div class="bs-reel-copy animate-on-scroll">
+          <div class="eyebrow">See It In 60 Seconds</div>
+          <h2>BrandStack, from first enquiry to final delivery.</h2>
+          <p>A one-minute walkthrough of how a brand captures leads, takes orders in chat and ships every order with Sendit.</p>
+          <a class="btn btn-primary btn-lg btn-arrow" href="javascript:void(0)" onclick="return showPage('demo')">Book a BrandStack Demo</a>
+        </div>
+        <div class="bs-reel-frame animate-on-scroll">
+          <video class="bs-reel" controls playsinline preload="none" poster="/media/brandstack/brandstack-reel-poster.jpg" width="540" height="960" aria-label="BrandStack 60-second walkthrough video">
+            <source src="/media/brandstack/brandstack-reel-60s.mp4" type="video/mp4">
+          </video>
+          <div class="bs-caption">Walkthrough uses concept screens with sample data</div>
+        </div>
       </div>
     </div>
   </section>
@@ -7523,7 +7584,7 @@ tracking = client.tracking.<span class="cf">get</span>(<span class="cs">"DLV-772
         <div class="eyebrow">Built For</div>
         <h2>Brands that sell where their customers chat.</h2>
       </div>
-      <div class="bs-steps animate-on-scroll" style="grid-template-columns:repeat(3,1fr)">
+      <div class="bs-steps bs-steps-3 animate-on-scroll">
         <div class="bs-step"><h4>Social sellers</h4><p>Brands and boutiques selling on Instagram and WhatsApp.</p></div>
         <div class="bs-step"><h4>D2C brands</h4><p>Teams that want leads, orders and shipping in one place.</p></div>
         <div class="bs-step"><h4>Growth teams</h4><p>Marketers who judge ads by delivered revenue, not clicks.</p></div>
@@ -7555,7 +7616,7 @@ tracking = client.tracking.<span class="cf">get</span>(<span class="cs">"DLV-772
     </div>
   </section>
 
-  <p class="bs-note">Screens show concept designs with sample data. BrandStack is rolling out in stages, and some features, including Google Ads leads and automatic shipping updates, are still in development.</p>
+  <p class="bs-note">Screens show concept designs with sample data. BrandStack is rolling out in stages, and automatic shipping updates are still in development. BrandStack is a product of SendIt Logistics Private Limited.</p>
 
   <footer class="footer"><div class="container"><div class="footer-bottom"><div class="footer-copy">&copy; 2026 SendIt Logistics Private Limited &middot; <a href="javascript:void(0)" onclick="return showPage('home')" style="color:var(--steel)">&larr; Back to Home</a></div><div class="footer-legal"><a href="javascript:void(0)" onclick="return showPage('swiftship')">SwiftShip</a><a href="javascript:void(0)" onclick="return showPage('contact')">Contact</a></div></div></div></footer>
 </div>
