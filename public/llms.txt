@@ -1,0 +1,25 @@
+# Sendit Logistics
+
+> Sendit Logistics Private Limited is a Bengaluru logistics and logistics-software company, founded in 2025. It offers courier orchestration software (SwiftShip), a warehouse management system (WareSync), a social commerce app (BrandStack), and logistics services: 3PL fulfilment, warehousing, last-mile delivery and FTL/PTL freight in India.
+
+## Products
+- [SwiftShip](https://www.sendit.co.in/swiftship): courier orchestration and multi-courier shipping software for Indian brands
+- [WareSync](https://www.sendit.co.in/waresync): warehouse management system
+- [BrandStack](https://www.sendit.co.in/brandstack): sell on Instagram and WhatsApp and manage leads in one place
+- [Pricing](https://www.sendit.co.in/pricing)
+- [Integrations](https://www.sendit.co.in/integrations)
+
+## Services
+- [3PL fulfilment](https://www.sendit.co.in/3pl)
+- [Warehousing](https://www.sendit.co.in/warehousing)
+- [Last-mile delivery](https://www.sendit.co.in/lastmile)
+- [FTL and PTL freight](https://www.sendit.co.in/ftlptl)
+
+## Guides
+- [Courier aggregator vs courier orchestration](https://www.sendit.co.in/blog/courier-aggregator-vs-courier-orchestration)
+- [COD reconciliation](https://www.sendit.co.in/blog/cod-reconciliation)
+- [All articles](https://www.sendit.co.in/resources)
+
+## Contact
+- [Book a demo](https://www.sendit.co.in/demo)
+- [Contact](https://www.sendit.co.in/contact)

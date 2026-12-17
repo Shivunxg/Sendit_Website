@@ -1,28 +1,32 @@
-# robots.txt — SendIt Logistics Private Limited
-# https://www.sendit.co.in
+# robots.txt for https://www.sendit.co.in
+# Sendit Logistics Private Limited
 
 User-agent: *
 Allow: /
-
-# Block internal/utility paths
 Disallow: /login
 Disallow: /api/
 Disallow: /admin/
-Disallow: /_next/
-Disallow: /404
 
-# Allow crawling of all public pages
-Allow: /products/
-Allow: /solutions/
-Allow: /pricing
-Allow: /company/
-Allow: /resources/
-Allow: /legal/
-Allow: /book-a-demo
-Allow: /request-a-quote
+# Search engines and AI search crawlers: these let pages appear in
+# Google, Bing, ChatGPT search and Perplexity answers.
+User-agent: Googlebot
+Allow: /
+Disallow: /login
 
-# Sitemap
+User-agent: Bingbot
+Allow: /
+Disallow: /login
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /login
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /login
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /login
+
 Sitemap: https://www.sendit.co.in/sitemap.xml
-
-# Crawl-delay for polite bots
-Crawl-delay: 2
