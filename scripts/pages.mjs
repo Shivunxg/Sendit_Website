@@ -61,7 +61,7 @@ export const PAGES = [
     description: 'Cancellation and refund terms for payments made to Sendit Logistics for SwiftShip and WareSync.', priority: '0.3' },
 
   // Blog posts. type:'post' adds Article schema. published: first publish date.
-  { id: 'blog-aggregator-vs-orchestration', path: '/blog/courier-aggregator-vs-courier-orchestration', type: 'post', published: '2026-12-22',
+  { id: 'blog-aggregator-vs-orchestration', path: '/blog/courier-aggregator-vs-courier-orchestration', type: 'post', published: '2026-12-17',
     title: 'Courier Aggregator vs Courier Orchestration: Which Do You Need? | Sendit',
     description: 'A courier aggregator gives you many couriers and rates. Courier orchestration decides which courier each order goes to. Here is how to tell which one your brand needs.', priority: '0.7' },
   { id: 'blog-rto', path: '/blog/reduce-rto-india', type: 'post',
