@@ -3402,6 +3402,8 @@ html,body{overflow-x:clip}
   /* small labels readable */
   .stat-label,.trusted-label,.hub-card-sub,.hub-card-title,.footer-app-dl-label{font-size:11.5px}
 }
+.form-mailnote{margin:10px 0 0;font-size:.86rem;font-weight:600;color:#1D8A57}
+.form-mailnote .sr-only,.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .form-error{display:none;margin:0 0 12px;color:#B42318;font-size:.86rem;font-weight:600}
 .form-input.form-invalid,.form-select.form-invalid,.form-textarea.form-invalid{border-color:#D92D20!important}
 </style>
@@ -3483,7 +3485,7 @@ html,body{overflow-x:clip}
 </div>
 
 <!-- TOAST -->
-<div class="toast" id="toast"><div class="toast-icon" style="color:#2ECC71;display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></div><div class="toast-text"><div class="toast-title">Request sent</div><div class="toast-sub">We've emailed our team. You can also press Send in WhatsApp to reach us there.</div></div></div>
+<div class="toast" id="toast"><div class="toast-icon" style="color:#2ECC71;display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></div><div class="toast-text"><div class="toast-title">Request received</div><div class="toast-sub">You can also press Send in WhatsApp to reach our team there.</div></div></div>
 
 <!-- ═══ HOME PAGE ═══ -->
 <div class="page active" id="page-home">
@@ -7883,12 +7885,26 @@ function submitForm(btn) {
   err.style.display = 'none';
   var kind = card.getAttribute('data-form') || 'Enquiry';
   var msg = 'Hi Sendit, ' + kind + ' from sendit.co.in\n' + lines.join('\n');
-  // Email a copy to office@sendit.co.in through FormSubmit (runs in the background)
+  // Email a copy to office@sendit.co.in through FormSubmit.
+  // Sent as a plain form post (no JSON), so the browser needs no extra permission check first.
+  var note = card.querySelector('.form-mailnote');
+  if (!note) { note = document.createElement('p'); note.className = 'form-mailnote'; note.setAttribute('role', 'status'); btn.parentNode.insertBefore(note, btn.nextSibling); }
+  note.textContent = 'Sending your request to our team...';
   try {
-    var data = { _subject: kind + ' from sendit.co.in', _template: 'table', _captcha: 'false', 'Form': kind, 'Page': location.href };
-    lines.forEach(function (l) { var i = l.indexOf(': '); data[l.slice(0, i)] = l.slice(i + 2); });
-    var em = card.querySelector('input[type=email]'); if (em && em.value) data._replyto = em.value.trim();
-    fetch('https://formsubmit.co/ajax/office@sendit.co.in', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), keepalive: true }).catch(function () {});
+    var body = new URLSearchParams();
+    body.append('_subject', kind + ' from sendit.co.in'); body.append('_template', 'table'); body.append('_captcha', 'false');
+    body.append('Form', kind); body.append('Page', location.href);
+    lines.forEach(function (l) { var k = l.indexOf(': '); body.append(l.slice(0, k), l.slice(k + 2)); });
+    var em = card.querySelector('input[type=email]'); if (em && em.value) body.append('_replyto', em.value.trim());
+    fetch('https://formsubmit.co/ajax/office@sendit.co.in', { method: 'POST', headers: { 'Accept': 'application/json' }, body: body })
+      .then(function (r) { return r.json().catch(function () { return { success: 'false', message: 'HTTP ' + r.status }; }); })
+      .then(function (d) {
+        var ok = d && String(d.success) === 'true';
+        note.innerHTML = '';
+        note.appendChild(document.createTextNode(ok ? 'Your request has been emailed to our team.' : 'We could not email your request just now, so please send it on WhatsApp.'));
+        var sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = ' (' + ((d && d.message) || '') + ')'; note.appendChild(sr);
+      })
+      .catch(function (e) { note.textContent = 'We could not email your request just now, so please send it on WhatsApp.'; var sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = ' (' + (e && e.message || 'network') + ')'; note.appendChild(sr); });
   } catch (e) {}
   window.open('https://wa.me/919972460957?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   showToast();
